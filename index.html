@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Expense &amp; Budget Visualizer</title>
+    <!-- Theme applied before render to prevent flash of wrong theme (Req 8.5) -->
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('ebv_theme');
+          document.documentElement.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light');
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      })();
+    </script>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+
+    <div class="container">
+
+      <!-- Page Header -->
+      <header>
+        <h1>Expense &amp; Budget Visualizer</h1>
+      </header>
+
+      <!-- Storage Notification Banner (Req 5.4) -->
+      <div id="storage-notification" role="alert"></div>
+
+      <!-- Balance Display (Req 3) -->
+      <div id="balance-section" class="card">
+        <p class="balance-label">Total Balance</p>
+        <p id="balance-display">$0.00</p>
+      </div>
+
+      <!-- Controls Section: Sort, Spend Limit, Theme Toggle (Req 6, 7, 8) -->
+      <div class="card controls-section" aria-label="Controls">
+        <div class="control-group">
+          <label for="sort-control">Sort By</label>
+          <select id="sort-control" aria-label="Sort transactions">
+            <option value="none">None</option>
+            <option value="amount-asc">Amount (Low &rarr; High)</option>
+            <option value="amount-desc">Amount (High &rarr; Low)</option>
+            <option value="category-az">Category (A &rarr; Z)</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label for="spend-limit">Spend Limit</label>
+          <input
+            type="number"
+            id="spend-limit"
+            placeholder="e.g. 50.00"
+            min="0"
+            step="any"
+            aria-label="Spend limit threshold"
+          />
+        </div>
+
+        <div class="control-group">
+          <button
+            id="btn-theme-toggle"
+            type="button"
+            aria-label="Toggle dark/light mode"
+          >
+            🌙 Dark Mode
+          </button>
+        </div>
+      </div>
+
+      <!-- Input Form (Req 1) -->
+      <div class="card">
+        <h2 class="section-title">Add Transaction</h2>
+        <form id="expense-form" novalidate>
+
+          <div class="form-group">
+            <label for="input-name">Item Name</label>
+            <input
+              type="text"
+              id="input-name"
+              name="name"
+              placeholder="e.g. Coffee"
+              autocomplete="off"
+            />
+            <span id="error-name" class="field-error" role="alert" aria-live="polite"></span>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="input-amount">Amount ($)</label>
+              <input
+                type="number"
+                id="input-amount"
+                name="amount"
+                placeholder="e.g. 5.00"
+                min="0.01"
+                step="any"
+              />
+              <span id="error-amount" class="field-error" role="alert" aria-live="polite"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="input-category">Category</label>
+              <select id="input-category" name="category">
+                <option value="">-- Select category --</option>
+                <option value="Food">Food</option>
+                <option value="Transport">Transport</option>
+                <option value="Fun">Fun</option>
+              </select>
+              <span id="error-category" class="field-error" role="alert" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <button type="submit" id="btn-add-transaction">Add Transaction</button>
+
+        </form>
+      </div>
+
+      <!-- Transaction List (Req 2) -->
+      <div id="transaction-list-section" class="card">
+        <h2 class="section-title">Transactions</h2>
+        <div id="transaction-list" role="list" aria-label="Transaction list"></div>
+      </div>
+
+      <!-- Pie Chart (Req 4) -->
+      <div id="chart-section" class="card">
+        <h2 class="section-title">Spending by Category</h2>
+        <div id="chart-container">
+          <canvas
+            id="chart-canvas"
+            aria-label="Pie chart of spending by category"
+            role="img"
+          ></canvas>
+        </div>
+      </div>
+
+    </div><!-- /.container -->
+
+    <!-- Chart.js CDN (Req 9.4) -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- App Script (Req 9.2) -->
+    <script src="js/app.js"></script>
+  </body>
+</html>

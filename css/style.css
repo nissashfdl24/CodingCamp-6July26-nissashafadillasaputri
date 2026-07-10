@@ -1,0 +1,553 @@
+/* ============================================================
+   Expense & Budget Visualizer — css/style.css
+   Covers: Requirements 2.3, 7.2, 8.2, 8.3, 9.1
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   1. CSS Custom Properties (Light Theme)
+   ------------------------------------------------------------ */
+:root {
+  --color-bg: #f5f5f7;
+  --color-surface: #ffffff;
+  --color-surface-alt: #f0f0f3;
+  --color-border: #d1d1d6;
+  --color-text-primary: #1c1c1e;
+  --color-text-secondary: #636366;
+  --color-text-muted: #8e8e93;
+  --color-accent: #007aff;
+  --color-accent-hover: #0056cc;
+  --color-danger: #d32f2f;
+  --color-warning-bg: #fff3cd;
+  --color-warning-border: #ffc107;
+  --color-warning-text: #856404;
+  --color-over-limit-bg: #fff4e5;
+  --color-over-limit-border: #e65100;
+  --color-delete-btn: #ff3b30;
+  --color-delete-btn-hover: #c0392b;
+  --shadow-card: 0 1px 4px rgba(0, 0, 0, 0.08), 0 2px 12px rgba(0, 0, 0, 0.06);
+  --radius: 10px;
+  --radius-sm: 6px;
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --transition: 0.2s ease;
+}
+
+/* ------------------------------------------------------------
+   2. Dark Theme Overrides
+   ------------------------------------------------------------ */
+[data-theme="dark"] {
+  --color-bg: #0f0f1a;
+  --color-surface: #1a1a2e;
+  --color-surface-alt: #16213e;
+  --color-border: #2a2a4a;
+  --color-text-primary: #e8e8f0;
+  --color-text-secondary: #a0a0b8;
+  --color-text-muted: #6b6b88;
+  --color-accent: #4d9fff;
+  --color-accent-hover: #79b8ff;
+  --color-danger: #ff6b6b;
+  --color-warning-bg: #2e2200;
+  --color-warning-border: #e6a800;
+  --color-warning-text: #ffd166;
+  --color-over-limit-bg: #2a1500;
+  --color-over-limit-border: #ff8c00;
+  --color-delete-btn: #ff6b6b;
+  --color-delete-btn-hover: #ff4f4f;
+  --shadow-card: 0 1px 4px rgba(0, 0, 0, 0.4), 0 2px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* ------------------------------------------------------------
+   3. Base / Reset
+   ------------------------------------------------------------ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font);
+  background-color: var(--color-bg);
+  color: var(--color-text-primary);
+  line-height: 1.5;
+  min-height: 100vh;
+  transition: background-color var(--transition), color var(--transition);
+}
+
+/* ------------------------------------------------------------
+   4. Layout — Centered Container
+   ------------------------------------------------------------ */
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+/* Page header */
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+header h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+/* Reusable card block */
+.card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow-card);
+  transition: background-color var(--transition), border-color var(--transition);
+}
+
+/* Section headings */
+.section-title {
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-text-muted);
+  margin-bottom: 12px;
+}
+
+/* ------------------------------------------------------------
+   5. Storage Notification Banner
+   ------------------------------------------------------------ */
+#storage-notification {
+  display: none; /* hidden by default */
+  width: 100%;
+  background-color: var(--color-warning-bg);
+  border: 1px solid var(--color-warning-border);
+  border-radius: var(--radius-sm);
+  color: var(--color-warning-text);
+  padding: 12px 16px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  margin-bottom: 20px;
+  transition: background-color var(--transition), color var(--transition);
+}
+
+#storage-notification.visible {
+  display: block;
+}
+
+/* ------------------------------------------------------------
+   6. Balance Display
+   ------------------------------------------------------------ */
+#balance-section {
+  text-align: center;
+  padding: 24px 20px;
+  margin-bottom: 20px;
+}
+
+.balance-label {
+  font-size: 0.9rem;
+  color: var(--color-text-secondary);
+  margin-bottom: 6px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+#balance-display {
+  font-size: 2.8rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  transition: color var(--transition);
+}
+
+/* ------------------------------------------------------------
+   7. Input Form
+   ------------------------------------------------------------ */
+#transaction-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+input[type="text"],
+input[type="number"],
+select {
+  width: 100%;
+  padding: 10px 12px;
+  font-family: var(--font);
+  font-size: 0.95rem;
+  color: var(--color-text-primary);
+  background-color: var(--color-surface-alt);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  outline: none;
+  transition: border-color var(--transition), background-color var(--transition),
+    box-shadow var(--transition);
+  appearance: auto;
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus,
+select:focus {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.15);
+  background-color: var(--color-surface);
+}
+
+[data-theme="dark"] input[type="text"]:focus,
+[data-theme="dark"] input[type="number"]:focus,
+[data-theme="dark"] select:focus {
+  box-shadow: 0 0 0 3px rgba(77, 159, 255, 0.2);
+}
+
+input[type="text"]::placeholder,
+input[type="number"]::placeholder {
+  color: var(--color-text-muted);
+}
+
+/* Submit button */
+#btn-add-transaction {
+  align-self: flex-end;
+  padding: 11px 28px;
+  font-family: var(--font);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #ffffff;
+  background-color: var(--color-accent);
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background-color var(--transition), transform 0.1s ease,
+    box-shadow var(--transition);
+}
+
+#btn-add-transaction:hover {
+  background-color: var(--color-accent-hover);
+  box-shadow: 0 2px 8px rgba(0, 122, 255, 0.3);
+}
+
+#btn-add-transaction:active {
+  transform: scale(0.98);
+}
+
+/* ------------------------------------------------------------
+   8. Inline Error Messages
+   ------------------------------------------------------------ */
+.field-error {
+  font-size: 0.78rem;
+  color: var(--color-danger);
+  font-weight: 500;
+  min-height: 1.1em; /* keeps layout stable */
+  display: none; /* hidden by default */
+}
+
+/* Show when content is present (JS sets textContent + removes display:none,
+   or add a .visible class) */
+.field-error.visible,
+.field-error:not(:empty) {
+  display: block;
+}
+
+/* Red border on invalid inputs */
+input.invalid,
+select.invalid {
+  border-color: var(--color-danger);
+  box-shadow: 0 0 0 2px rgba(211, 47, 47, 0.15);
+}
+
+/* ------------------------------------------------------------
+   9. Controls Section (Sort, Spend Limit, Theme Toggle)
+   ------------------------------------------------------------ */
+.controls-section {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+  min-width: 140px;
+}
+
+.control-group label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Sort & Spend Limit inputs inherit base input styles above */
+
+/* Theme Toggle button */
+#btn-theme-toggle {
+  padding: 10px 18px;
+  font-family: var(--font);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  background-color: var(--color-surface-alt);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color var(--transition), color var(--transition),
+    border-color var(--transition);
+  align-self: flex-end;
+}
+
+#btn-theme-toggle:hover {
+  background-color: var(--color-border);
+}
+
+#btn-theme-toggle:active {
+  transform: scale(0.98);
+}
+
+/* ------------------------------------------------------------
+   10. Transaction List — Requirement 2.3 (scrollable)
+   ------------------------------------------------------------ */
+#transaction-list-section .section-title {
+  margin-bottom: 8px;
+}
+
+#transaction-list {
+  max-height: 300px;  /* Requirement 2.3 */
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-right: 4px; /* space for scrollbar */
+}
+
+/* Custom scrollbar (WebKit) */
+#transaction-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+#transaction-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+#transaction-list::-webkit-scrollbar-thumb {
+  background-color: var(--color-border);
+  border-radius: 3px;
+}
+
+/* Empty state message */
+#transaction-list .empty-message {
+  text-align: center;
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+  padding: 24px 0;
+}
+
+/* Individual transaction row */
+.transaction-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background-color: var(--color-surface-alt);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  transition: background-color var(--transition), border-color var(--transition),
+    border-left-color var(--transition);
+}
+
+.transaction-item:hover {
+  background-color: var(--color-border);
+}
+
+/* Transaction fields */
+.tx-name {
+  flex: 1;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--color-text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tx-category {
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 20px;
+  white-space: nowrap;
+  background-color: var(--color-border);
+  color: var(--color-text-secondary);
+}
+
+/* Category color coding */
+.tx-category[data-category="Food"] {
+  background-color: rgba(255, 99, 132, 0.15);
+  color: #c0392b;
+}
+
+.tx-category[data-category="Transport"] {
+  background-color: rgba(54, 162, 235, 0.15);
+  color: #1a73c8;
+}
+
+.tx-category[data-category="Fun"] {
+  background-color: rgba(255, 206, 86, 0.2);
+  color: #7c6000;
+}
+
+[data-theme="dark"] .tx-category[data-category="Food"] {
+  background-color: rgba(255, 99, 132, 0.25);
+  color: #ff8fa3;
+}
+
+[data-theme="dark"] .tx-category[data-category="Transport"] {
+  background-color: rgba(54, 162, 235, 0.25);
+  color: #7ec8f7;
+}
+
+[data-theme="dark"] .tx-category[data-category="Fun"] {
+  background-color: rgba(255, 206, 86, 0.25);
+  color: #ffd966;
+}
+
+.tx-amount {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  white-space: nowrap;
+}
+
+/* Delete button */
+.btn-delete {
+  flex-shrink: 0;
+  padding: 4px 10px;
+  font-family: var(--font);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-delete-btn);
+  background-color: transparent;
+  border: 1px solid var(--color-delete-btn);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background-color var(--transition), color var(--transition);
+}
+
+.btn-delete:hover {
+  background-color: var(--color-delete-btn);
+  color: #ffffff;
+}
+
+/* ------------------------------------------------------------
+   11. Over-Limit Highlight — Requirement 7.2
+   ------------------------------------------------------------ */
+.tx-over-limit {
+  background-color: var(--color-over-limit-bg) !important;
+  border-left: 4px solid var(--color-over-limit-border) !important;
+  border-color: var(--color-over-limit-border) !important;
+}
+
+.tx-over-limit .tx-amount {
+  color: var(--color-over-limit-border);
+}
+
+/* ------------------------------------------------------------
+   12. Chart Container
+   ------------------------------------------------------------ */
+#chart-section {
+  text-align: center;
+}
+
+#chart-container {
+  position: relative;
+  width: 100%;
+  max-width: 360px;
+  margin: 0 auto;
+  aspect-ratio: 1 / 1;
+}
+
+#expense-chart {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* ------------------------------------------------------------
+   13. Responsive — Mobile
+   ------------------------------------------------------------ */
+@media (max-width: 600px) {
+  .container {
+    padding: 16px 12px 40px;
+  }
+
+  header h1 {
+    font-size: 1.25rem;
+  }
+
+  #balance-display {
+    font-size: 2.2rem;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  #btn-add-transaction {
+    width: 100%;
+    align-self: stretch;
+  }
+
+  .controls-section {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .control-group {
+    min-width: unset;
+  }
+
+  #btn-theme-toggle {
+    width: 100%;
+  }
+
+  #chart-container {
+    max-width: 280px;
+  }
+}
